@@ -1,4 +1,3 @@
-# API docs
 Our service address is `https://socialdistribution-t13.herokuapp.com/api/v1`
 
 ## Remote accessible endpoints
