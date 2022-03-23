@@ -4,9 +4,9 @@ Our service address is `https://socialdistribution-t13.herokuapp.com/api/v1`
 ## Remote accessible endpoints
 You can access these endpoints using the credentials we gave you
 
-* [GET `/authors/`](#get-authors`)
-* [GET `/authors/{author_id}/`](#get-authorsauthors_id`)
-* [GET `/authors/{author_id}/`](#get-authorsauthors_idposts`)
+* [GET `/authors/`](#get-authors)
+* [GET `/authors/{author_id}/`](#get-authorsauthors_id)
+* [GET `/authors/{author_id}/posts/`](#get-authorsauthors_idposts)
 
 ### GET `/authors/`
 ```json
