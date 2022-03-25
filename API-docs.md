@@ -147,6 +147,9 @@ For example:
 ```
 
 ### GET `/authors/{author_id}/followers/{follower_author_id}`
+
+Check if `FOREIGN_AUTHOR_ID` is a follower of `AUTHOR_ID`. Return `200 Ok` and follower information `FOREIGN_AUTHOR_ID` is a follower of `AUTHOR_ID`, otherwise `404 Not Found`
+
 ```json
 {
     "type": "followers",
@@ -165,4 +168,7 @@ For example:
 
 ### PUT `/authors/{author_id}/followers/{follower_author_id}`
 
+Add `FOREIGN_AUTHOR_ID` as a follower of `AUTHOR_ID` (must be authenticated)
+
 ### DELETE `/authors/{author_id}/followers/{follower_author_id}`
+
