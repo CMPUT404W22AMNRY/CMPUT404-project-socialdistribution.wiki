@@ -10,6 +10,7 @@ You can access these endpoints using the credentials we gave you
 * [GET `/authors/{author_id}/posts/{post_id}/image`](#get-authorsauthor_idpostspost_idimage)
 * [POST `/authors/{AUTHOR_ID}/inbox/`](#post-authorsauthor_idinbox)
 * [GET `/authors/{author_id}/posts/{post_id}/likes`](#get-authorsauthor_idpostspost_idlikes)
+* [GET `/authors/{author_id}/liked`](#get-authorsauthor_idliked)
 * [GET `/authors/{author_id}/posts/{post_id}/likes/{like_author_id}`](#get-authorsauthor_idpostspost_idlikeslike_author_id)
 * [GET `/authors/{author_id}/followers/`](#get-authorsauthor_idfollowers)
 * [GET `/authors/{author_id}/followers/{follower_author_id}`](#get-authorsauthor_idfollowersfollower_author_id)
@@ -157,6 +158,42 @@ Get a list of likes from other authors on `AUTHOR_ID`’s post `POST_ID`, otherw
             "object": "http://localhost:8000/api/v1/authors/1/posts/28"
         }
     ]
+}
+```
+### GET `/authors/{author_id}/liked`
+
+Get a list of likes from author on `AUTHOR_ID`, otherwise `404 Not Found`.
+```json
+{
+   "type":"liked",
+   "items":[
+      {
+         "author":{
+            "id":2,
+            "url":"http://localhost:8000/api/v1/authors/2",
+            "type":"author",
+            "displayName":"Nasif Hossain",
+            "github":"https://github.com/nasif92",
+            "profileImage":"https://cdn.pixabay.com/photo/2014/11/30/14/11/cat-551554__340.jpg"
+         },
+         "type":"Like",
+         "summary":"Nasif Hossain likes your post",
+         "object":"http://localhost:8000/api/v1/authors/2/posts/1"
+      },
+      {
+         "author":{
+            "id":2,
+            "url":"http://localhost:8000/api/v1/authors/2",
+            "type":"author",
+            "displayName":"Nasif Hossain",
+            "github":"https://github.com/nasif92",
+            "profileImage":"https://cdn.pixabay.com/photo/2014/11/30/14/11/cat-551554__340.jpg"
+         },
+         "type":"Like",
+         "summary":"Nasif Hossain likes your post",
+         "object":"http://localhost:8000/api/v1/authors/2/posts/2"
+      }
+   ]
 }
 ```
 
