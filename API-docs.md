@@ -46,10 +46,10 @@ You can access these endpoints using the credentials we gave you
   "type": "posts",
   "items": [
     {
-      "id": 2,
-      "title": "Armi's image post",
-      "description": "A nice view",
-      "content": "Cool image",
+      "id": 9,
+      "title": "Well what do you know?",
+      "description": "Another image upload",
+      "content": "What's up",
       "author": {
         "id": 1,
         "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/1/",
@@ -60,36 +60,15 @@ You can access these endpoints using the credentials we gave you
       },
       "visibility": "PUBLIC",
       "unlisted": false,
-      "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/1/posts/2/",
+      "source": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/1/posts/9/",
       "type": "post",
       "contentType": "image/jpeg;base64",
-      "published": "2022-03-21T19:57:35.357779Z",
+      "published": "2022-03-25T00:09:41.678854Z",
       "categories": [
         "photo"
-      ]
-    },
-    {
-      "id": 1,
-      "title": "Armi's first post",
-      "description": "Armi's first post",
-      "content": "This is so exciting!",
-      "author": {
-        "id": 1,
-        "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/1/",
-        "type": "author",
-        "displayName": "Armianto Sumitro",
-        "github": "https://github.com/armiantos",
-        "profileImage": "https://avatars.githubusercontent.com/u/43416725?v=4"
-      },
-      "visibility": "PUBLIC",
-      "unlisted": false,
-      "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/1/posts/1/",
-      "type": "post",
-      "contentType": "text/plain",
-      "published": "2022-03-21T19:56:44.329453Z",
-      "categories": [
-        "none"
-      ]
+      ],
+      "origin": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/1/posts/9/",
+      "count": 0
     }
   ]
 }
@@ -98,27 +77,29 @@ You can access these endpoints using the credentials we gave you
 ### GET `/authors/{author_id}/posts/{post_id}`
 ```json
 {
-    "id": 2,
-    "title": "Armi's image post",
-    "description": "A nice view",
-    "content": "Cool image",
-    "author": {
-        "id": 1,
-        "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/1/",
-        "type": "author",
-        "displayName": "Armianto Sumitro",
-        "github": "https://github.com/armiantos",
-        "profileImage": "https://avatars.githubusercontent.com/u/43416725?v=4"
-    },
-    "visibility": "PUBLIC",
-    "unlisted": false,
-    "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/1/posts/2/",
-    "type": "post",
-    "contentType": "image/jpeg;base64",
-    "published": "2022-03-21T19:57:35.357779Z",
-    "categories": [
-        "photo"
-    ]
+  "id": 1,
+  "title": "Armi's first post",
+  "description": "Armi's first post",
+  "content": "This is so exciting!",
+  "author": {
+    "id": 1,
+    "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/1/",
+    "type": "author",
+    "displayName": "Armianto Sumitro",
+    "github": "https://github.com/armiantos",
+    "profileImage": "https://avatars.githubusercontent.com/u/43416725?v=4"
+  },
+  "visibility": "PUBLIC",
+  "unlisted": false,
+  "source": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/1/posts/1/",
+  "type": "post",
+  "contentType": "text/plain",
+  "published": "2022-03-21T19:56:44.329453Z",
+  "categories": [
+    "none"
+  ],
+  "origin": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/1/posts/1/",
+  "count": 0
 }
 ```
 
