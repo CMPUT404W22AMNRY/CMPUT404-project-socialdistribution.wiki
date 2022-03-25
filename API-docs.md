@@ -16,6 +16,7 @@ You can access these endpoints using the credentials we gave you
 * [GET `/authors/{author_id}/followers/{follower_author_id}`](#get-authorsauthor_idfollowersfollower_author_id)
 * [PUT `/authors/{author_id}/followers/{follower_author_id}`](#put-authorsauthor_idfollowersfollower_author_id)
 * [DELETE `/authors/{author_id}/followers/{follower_author_id}`](#delete-authorsauthor_idfollowersfollower_author_id)
+* [GET `/authors/{author_id}/requests/`](#get-authorsauthor_idrequests)
 
 ### GET `/authors/`
 ```json
@@ -277,3 +278,32 @@ Add `FOREIGN_AUTHOR_ID` as a follower of `AUTHOR_ID` (must be authenticated)
 ### DELETE `/authors/{author_id}/followers/{follower_author_id}`
 
 Remove `FOREIGN_AUTHOR_ID` as a follower of `AUTHOR_ID`
+
+### GET `/authors/{author_id}/requests/`
+```json
+{
+    "type": "requests",
+    "items": [
+        {
+            "type": "Follow",
+            "summary": "Tom Brady wants to follow Aaron Rodgers",
+            "actor": {
+                "id": 4,
+                "url": "http://localhost:8000/api/v1/authors/4",
+                "type": "author",
+                "displayName": "Tom Brady",
+                "github": "github.com/tb12",
+                "profileImage": "https://static.www.nfl.com/image/private/t_headshot_desktop/league/n7fj5fjblf6pdgjdtphr"
+            },
+            "object": {
+                "id": 3,
+                "url": "http://localhost:8000/api/v1/authors/3",
+                "type": "author",
+                "displayName": "Aaron Rodgers",
+                "github": "https://github.com/Code-Bullet",
+                "profileImage": "https://static.www.nfl.com/image/private/t_headshot_desktop/league/hh8azxeqpydxofvo0suc"
+            }
+        }
+    ]
+}
+```
