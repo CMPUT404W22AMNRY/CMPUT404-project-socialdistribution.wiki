@@ -185,6 +185,8 @@ Get a list of likes from other authors on `AUTHOR_ID’s` post `POST_ID` comment
 
 ### GET `/authors/{author_id}/followers/`
 
+Get a list of authors who are AUTHOR_ID’s followers.
+
 ```json
 {
     "type": "followers",      
