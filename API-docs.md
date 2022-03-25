@@ -8,7 +8,7 @@ You can access these endpoints using the credentials we gave you
 * [GET `/authors/{author_id}/posts/`](#get-authorsauthor_idposts)
 * [GET `/authors/{author_id}/posts/{post_id}`](#get-authorsauthor_idpostspost_id)
 * [GET `/authors/{author_id}/posts/{post_id}/image`](#get-authorsauthor_idpostspost_idimage)
-* [POST `/authors/{AUTHOR_ID}/inbox/`](#)
+* [POST `/authors/{AUTHOR_ID}/inbox/`](#post-authorsauthor_idinbox)
 * [GET `/authors/{author_id}/posts/{post_id}/likes`](#get-authorsauthor_idpostspost_idlikes)
 * [GET `/authors/{author_id}/posts/{post_id}/likes/{like_author_id}`](#get-authorsauthor_idpostspost_idlikeslike_author_id)
 * [GET `/authors/{author_id}/followers/`](#get-authorsauthor_idfollowers)
