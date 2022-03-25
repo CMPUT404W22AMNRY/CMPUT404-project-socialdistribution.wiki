@@ -117,3 +117,7 @@ For example:
 ### GET `/authors/{author_id}/followers/`
 
 ### GET `/authors/{author_id}/followers/{follower_author_id}`
+
+### PUT `/authors/{author_id}/followers/{follower_author_id}`
+
+### DELETE `/authors/{author_id}/followers/{follower_author_id}`
