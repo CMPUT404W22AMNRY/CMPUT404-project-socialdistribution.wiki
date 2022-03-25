@@ -16,7 +16,6 @@ You can access these endpoints using the credentials we gave you
 * [GET `/authors/{author_id}/followers/{follower_author_id}`](#get-authorsauthor_idfollowersfollower_author_id)
 * [PUT `/authors/{author_id}/followers/{follower_author_id}`](#put-authorsauthor_idfollowersfollower_author_id)
 * [DELETE `/authors/{author_id}/followers/{follower_author_id}`](#delete-authorsauthor_idfollowersfollower_author_id)
-* [GET `/authors/{author_id}/requests/`](#get-authorsauthor_idrequests)
 
 ### GET `/authors/`
 ```json
