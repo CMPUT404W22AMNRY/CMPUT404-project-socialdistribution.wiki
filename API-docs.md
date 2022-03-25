@@ -10,6 +10,7 @@ You can access these endpoints using the credentials we gave you
 * [GET `/authors/{author_id}/posts/{post_id}/image`](#get-authorsauthor_idpostspost_idimage)
 * [GET `/authors/{author_id}/followers/`](#get-authorsauthor_idfollowers)
 * [GET `/authors/{author_id}/followers/{follower_author_id}`](#get-authorsauthor_idfollowersfollower_author_id)
+* [GET `/authors/{author_id}/followers/`](#get-authorsauthor_idfollowers)
 
 ### GET `/authors/`
 ```json
