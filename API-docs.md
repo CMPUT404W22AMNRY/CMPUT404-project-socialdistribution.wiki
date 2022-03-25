@@ -9,6 +9,7 @@ You can access these endpoints using the credentials we gave you
 * [GET `/authors/{author_id}/posts/{post_id}`](#get-authorsauthor_idpostspost_id)
 * [GET `/authors/{author_id}/posts/{post_id}/image`](#get-authorsauthor_idpostspost_idimage)
 * [GET `/authors/{author_id}/posts/{post_id}/likes`](#get-authorsauthor_idpostspost_idlikes)
+* [GET `/authors/{author_id}/posts/{post_id}/likes/{like_author_id}`](#get-authorsauthor_idpostspost_idlikeslike_author_id)
 * [GET `/authors/{author_id}/followers/`](#get-authorsauthor_idfollowers)
 * [GET `/authors/{author_id}/followers/{follower_author_id}`](#get-authorsauthor_idfollowersfollower_author_id)
 * [PUT `/authors/{author_id}/followers/{follower_author_id}`](#put-authorsauthor_idfollowersfollower_author_id)
@@ -146,31 +147,6 @@ For example:
             "type": "Like",
             "summary": "Aaron Rodgers likes your post",
             "object": "http://localhost:8000/api/v1/authors/1/posts/28"
-        }
-    ]
-}
-```
-
-### GET `/authors/{author_id}/followers/`
-```json
-{
-    "type": "followers",
-    "items": [
-        {
-            "id": 13,
-            "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/13/",
-            "type": "author",
-            "displayName": "Todd Howard",
-            "github": "https://github.com/Todd-Howard",
-            "profileImage": "https://static.miraheze.org/thefinalrumblewiki/7/74/Tohdh.jpg"
-        },
-        {
-            "id": 12,
-            "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/12/",
-            "type": "author",
-            "displayName": "Bill Gates",
-            "github": "https://github.com/billgates",
-            "profileImage": "https://pbs.twimg.com/profile_images/1414439092373254147/JdS8yLGI_400x400.jpg"
         }
     ]
 }
