@@ -118,7 +118,37 @@ For example:
 
 ### GET `/authors/{author_id}/posts/{post_id}/likes`
 ```json
-
+{
+    "type": "likes",
+    "items": [
+        {
+            "author": {
+                "id": 4,
+                "url": "http://localhost:8000/api/v1/authors/4",
+                "type": "author",
+                "displayName": "Tom Brady",
+                "github": "https://github.com/tb12",
+                "profileImage": "https://static.www.nfl.com/image/private/t_headshot_desktop/league/n7fj5fjblf6pdgjdtphr"
+            },
+            "type": "Like",
+            "summary": "Tom Brady likes your post",
+            "object": "http://localhost:8000/api/v1/authors/1/posts/28"
+        },
+        {
+            "author": {
+                "id": 3,
+                "url": "http://localhost:8000/api/v1/authors/3",
+                "type": "author",
+                "displayName": "Aaron Rodgers",
+                "github": "https://github.com/aaron-rodgers",
+                "profileImage": "https://static.www.nfl.com/image/private/t_headshot_desktop/league/hh8azxeqpydxofvo0suc"
+            },
+            "type": "Like",
+            "summary": "Aaron Rodgers likes your post",
+            "object": "http://localhost:8000/api/v1/authors/1/posts/28"
+        }
+    ]
+}
 ```
 
 ### GET `/authors/{author_id}/followers/`
