@@ -116,6 +116,27 @@ For example:
 ```
 ### GET `/authors/{author_id}/followers/`
 ```json
+{
+    "type": "followers",
+    "items": [
+        {
+            "id": 13,
+            "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/13/",
+            "type": "author",
+            "displayName": "Todd Howard",
+            "github": "https://github.com/Todd-Howard",
+            "profileImage": "https://static.miraheze.org/thefinalrumblewiki/7/74/Tohdh.jpg"
+        },
+        {
+            "id": 12,
+            "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/12/",
+            "type": "author",
+            "displayName": "Bill Gates",
+            "github": "https://github.com/billgates",
+            "profileImage": "https://pbs.twimg.com/profile_images/1414439092373254147/JdS8yLGI_400x400.jpg"
+        }
+    ]
+}
 ```
 
 ### GET `/authors/{author_id}/followers/{follower_author_id}`
