@@ -118,6 +118,9 @@ For example:
 ```
 
 ### GET `/authors/{author_id}/posts/{post_id}/likes`
+
+GET a list of likes from other authors on `AUTHOR_ID`’s post `POST_ID`
+
 ```json
 {
     "type": "likes",
