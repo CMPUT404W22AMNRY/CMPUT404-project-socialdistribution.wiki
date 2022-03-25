@@ -10,8 +10,8 @@ You can access these endpoints using the credentials we gave you
 * [GET `/authors/{author_id}/posts/{post_id}/image`](#get-authorsauthor_idpostspost_idimage)
 * [GET `/authors/{author_id}/followers/`](#get-authorsauthor_idfollowers)
 * [GET `/authors/{author_id}/followers/{follower_author_id}`](#get-authorsauthor_idfollowersfollower_author_id)
-* [PUT `/authors/{author_id}/followers/{follower_author_id}`](#put-authorsauthor_idfollowers)
-* [DELETE `/authors/{author_id}/followers/{follower_author_id}`](#delete-authorsauthor_idfollowers)
+* [PUT `/authors/{author_id}/followers/{follower_author_id}`](#put-authorsauthor_idfollowersfollower_author_id)
+* [DELETE `/authors/{author_id}/followers/{follower_author_id}`](#delete-authorsauthor_idfollowersfollower_author_id)
 
 ### GET `/authors/`
 ```json
