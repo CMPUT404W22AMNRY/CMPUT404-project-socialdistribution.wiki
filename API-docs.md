@@ -172,3 +172,4 @@ Add `FOREIGN_AUTHOR_ID` as a follower of `AUTHOR_ID` (must be authenticated)
 
 ### DELETE `/authors/{author_id}/followers/{follower_author_id}`
 
+Remove `FOREIGN_AUTHOR_ID` as a follower of `AUTHOR_ID`
