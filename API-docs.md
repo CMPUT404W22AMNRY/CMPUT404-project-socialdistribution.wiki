@@ -278,32 +278,3 @@ Add `FOREIGN_AUTHOR_ID` as a follower of `AUTHOR_ID` (must be authenticated)
 ### DELETE `/authors/{author_id}/followers/{follower_author_id}`
 
 Remove `FOREIGN_AUTHOR_ID` as a follower of `AUTHOR_ID`
-
-### GET `/authors/{author_id}/requests/`
-```json
-{
-    "type": "requests",
-    "items": [
-        {
-            "type": "Follow",
-            "summary": "Tom Brady wants to follow Aaron Rodgers",
-            "actor": {
-                "id": 4,
-                "url": "http://localhost:8000/api/v1/authors/4",
-                "type": "author",
-                "displayName": "Tom Brady",
-                "github": "github.com/tb12",
-                "profileImage": "https://static.www.nfl.com/image/private/t_headshot_desktop/league/n7fj5fjblf6pdgjdtphr"
-            },
-            "object": {
-                "id": 3,
-                "url": "http://localhost:8000/api/v1/authors/3",
-                "type": "author",
-                "displayName": "Aaron Rodgers",
-                "github": "https://github.com/Code-Bullet",
-                "profileImage": "https://static.www.nfl.com/image/private/t_headshot_desktop/league/hh8azxeqpydxofvo0suc"
-            }
-        }
-    ]
-}
-```
