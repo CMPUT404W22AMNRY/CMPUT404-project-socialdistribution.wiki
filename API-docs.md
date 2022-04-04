@@ -18,6 +18,10 @@ You can access these endpoints using the credentials we gave you
 * [GET `/authors/{author_id}/posts/{post_id}/comments/`](#get-authorsauthor_idpostspost_idcomments)
 * [GET `/authors/{author_id}/posts/{post_id}/comments/{comment_id}`](#get-authorsauthor_idpostspost_idcommentscomment_id)
 * [POST `/authors/{AUTHOR_ID}/inbox/`](#post-authorsauthor_idinbox)
+  * [Send a `post` object to `author_id`](#send-a-post-object-to-author_id)
+  * [Send a `like` object to `author_id`](#send-a-like-object-to-author_id)
+  * [Send a `comment` object to `author_id`](#send-a-comment-object-to-author_id)
+  * [Send a `follow` object to `author_id`](#send-a-follow-object-to-author_id)
 * [GET `/authors/{author_id}/followers/`](#get-authorsauthor_idfollowers)
 * [GET `/authors/{author_id}/followers/{follower_author_id}`](#get-authorsauthor_idfollowersfollower_author_id)
 * [PUT `/authors/{author_id}/followers/{follower_author_id}`](#put-authorsauthor_idfollowersfollower_author_id)
@@ -323,9 +327,21 @@ For example:
 }
 ```
 
-### POST `/authors/{AUTHOR_ID}/inbox/`
+### POST `/authors/{author_id}/inbox/`
 
-Send a like object to `AUTHOR_ID`
+#### Send a `post` object to `author_id`
+| Not Implemented | Not Found | 
+| --- | --- | 
+| 501 | 404 |
+| - | No author with the id of `{author_id}` exists on the server |
+```json
+```
+
+#### Send a `like` object to `author_id`
+| Success | ? | Not Found | 
+| --- | --- | --- | 
+| 200 | 204 | 404 |
+| A like object | ? | No author with the id of `{author_id}` exists on the server |
 
 ```json
 {
@@ -341,7 +357,22 @@ Send a like object to `AUTHOR_ID`
   "object": "http://socialdistribution-t13.herokuapp.com/api/v1/authors/13/posts/14"
 }
 ```
-Send a comment object to `AUTHOR_ID`
+
+#### Send a `comment` object to `author_id`
+| Not Implemented | Not Found | 
+| --- | --- | 
+| 501 | 404 |
+| - | No author with the id of `{author_id}` exists on the server |
+```json
+```
+
+#### Send a `follow` object to `author_id`
+| Not Implemented | Not Found | 
+| --- | --- | 
+| 501 | 404 |
+| - | No author with the id of `{author_id}` exists on the server |
+```json
+```
 
 
 ### GET `/authors/{author_id}/followers/`
