@@ -13,10 +13,10 @@ You can access these endpoints using the credentials we gave you
 * [GET `/authors/{author_id}/posts/`](#get-authorsauthor_idposts)
 * [GET `/authors/{author_id}/posts/{post_id}`](#get-authorsauthor_idpostspost_id)
 * [GET `/authors/{author_id}/posts/{post_id}/image`](#get-authorsauthor_idpostspost_idimage)
-* [GET `/authors/{author_id}/posts/{post_id}/comments/`](#get-authorsauthor_idpostspost_idcomments)
-* [GET `/authors/{author_id}/posts/{post_id}/comments/{comment_id}`](#get-authorsauthor_idpostspost_idcommentscomment_id)
 * [GET `/authors/{author_id}/posts/{post_id}/likes`](#get-authorsauthor_idpostspost_idlikes)
 * [GET `/authors/{author_id}/posts/{post_id}/likes/{like_author_id}`](#get-authorsauthor_idpostspost_idlikeslike_author_id)
+* [GET `/authors/{author_id}/posts/{post_id}/comments/`](#get-authorsauthor_idpostspost_idcomments)
+* [GET `/authors/{author_id}/posts/{post_id}/comments/{comment_id}`](#get-authorsauthor_idpostspost_idcommentscomment_id)
 * [POST `/authors/{AUTHOR_ID}/inbox/`](#post-authorsauthor_idinbox)
 * [GET `/authors/{author_id}/followers/`](#get-authorsauthor_idfollowers)
 * [GET `/authors/{author_id}/followers/{follower_author_id}`](#get-authorsauthor_idfollowersfollower_author_id)
@@ -24,6 +24,10 @@ You can access these endpoints using the credentials we gave you
 * [DELETE `/authors/{author_id}/followers/{follower_author_id}`](#delete-authorsauthor_idfollowersfollower_author_id)
 
 ### GET `/authors/`
+| Success |
+| --- |
+| 200 |
+| List of authors on the server |
 ```json
 {
   "type": "authors",
@@ -41,6 +45,10 @@ You can access these endpoints using the credentials we gave you
 ```
 
 ### GET `/authors/{author_id}/`
+| Success | Not Found | 
+| --- | --- | 
+| 200 | 404 |
+| The author with an id of `{author_id}` | No author with the id of `{author_id}` exists on the server |
 ```json
 {
   "id": 1,
@@ -56,7 +64,10 @@ You can access these endpoints using the credentials we gave you
 
 ### GET `/authors/{author_id}/liked`
 
-Get a list of likes from author on `AUTHOR_ID`, otherwise `404 Not Found`.
+| Success | Not Found | 
+| --- | --- | 
+| 200 | 404 |
+| A list of liked items by author with id `{author_id}` | No author with the id of `{author_id}` exists on the server |
 ```json
 {
   "type": "liked",
@@ -80,6 +91,10 @@ Get a list of likes from author on `AUTHOR_ID`, otherwise `404 Not Found`.
 
 
 ### GET `/authors/{author_id}/posts/`
+| Success | Not Found | 
+| --- | --- | 
+| 200 | 404 |
+| A list of posts by author with id `{author_id}` | No author with the id of `{author_id}` exists on the server |
 ```json
 {
   "title": "Skyrim: Markdown Edition",
@@ -115,6 +130,10 @@ Get a list of likes from author on `AUTHOR_ID`, otherwise `404 Not Found`.
 }
 ```
 ### GET `/authors/{author_id}/posts/{post_id}`
+| Success | Not Found | 
+| --- | --- | 
+| 200 | 404 |
+| The post of `{post_id}` by author with id `{author_id}` | No author with the id of `{author_id}` exists on the server, or post of id {post_id} is not by the author with id of `{author_id}` |
 ```json
 {
   "title": "This is a new post",
@@ -167,6 +186,11 @@ Get a list of likes from author on `AUTHOR_ID`, otherwise `404 Not Found`.
 ```
 
 ### GET `/authors/{author_id}/posts/{post_id}/image`
+| Success | Not Found | 
+| --- | --- | 
+| 200 | 404 |
+| The base64 encoding of the image associated with `{post_id}` by author with id `{author_id}` | No author with the id of `{author_id}` exists on the server, or post of id {post_id} is not by the author with id of `{author_id}`, or the post is not an image |
+
 Returns the base 64 encoding of the post's image if it has one, otherwise returns a 404 status code. The response's content type will be `image/png;base64` or `image/jpeg;base64`. The content type and response data can then be used in an image source as follows:
 ```html
 <img src='data:{{ content-type }}, {{ data }}'/>
@@ -178,7 +202,10 @@ For example:
 
 ### GET `/authors/{author_id}/posts/{post_id}/likes`
 
-Get a list of likes from other authors on `AUTHOR_ID`’s post `POST_ID`, otherwise `404 Not Found`.
+| Success | Not Found | 
+| --- | --- | 
+| 200 | 404 |
+| The list of likes on the post of `{post_id}` by author with id `{author_id}` | No author with the id of `{author_id}` exists on the server, or post of id {post_id} is not by the author with id of `{author_id}` |
 
 ```json
 {
@@ -216,7 +243,10 @@ Get a list of likes from other authors on `AUTHOR_ID`’s post `POST_ID`, otherw
 
 ### GET `/authors/{author_id}/posts/{post_id}/likes/{like_author_id}`
 
-Get a list of likes from other authors on `AUTHOR_ID’s` post `POST_ID` comment `COMMENT_ID`, otherwise `404 Not Found`
+| Success | Not Found | 
+| --- | --- | 
+| 200 | 404 |
+| The like item by `{like_author_id}` on the post of `{post_id}` by author with id `{author_id}` | No author with the id of `{author_id}` exists on the server, or post of id {post_id} is not by the author with id of `{author_id}`, or author `{like_author_id}` did no like post `{post_id}` |
 
 ```json
  {
@@ -240,6 +270,10 @@ Get a list of likes from other authors on `AUTHOR_ID’s` post `POST_ID` comment
 
 ### GET `/authors/{author_id}/posts/{post_id}/comments/`
 
+| Success | Not Found | 
+| --- | --- | 
+| 200 | 404 |
+| A list of comments on the post of `{post_id}` by author with id `{author_id}` | No author with the id of `{author_id}` exists on the server, or post of id {post_id} is not by the author with id of `{author_id}` |
 
 ```json
 {
@@ -265,6 +299,11 @@ Get a list of likes from other authors on `AUTHOR_ID’s` post `POST_ID` comment
 ```
 
 ### GET `/authors/{author_id}/posts/{post_id}/comments/{comment_id}`
+
+| Success | Not Found | 
+| --- | --- | 
+| 200 | 404 |
+| The comment with id `{comment_id}` on the post of `{post_id}` by author with id `{author_id}` | No author with the id of `{author_id}` exists on the server, or post of id {post_id} is not by the author with id of `{author_id}`, or there is no comment `{comment_id}` on post `{post_id}` |
 
 ```json
 {
@@ -308,6 +347,10 @@ Send a comment object to `AUTHOR_ID`
 ### GET `/authors/{author_id}/followers/`
 
 Get a list of authors who are AUTHOR_ID’s followers.
+| Success | Not Found | 
+| --- | --- | 
+| 200 | 404 |
+| A list of followers of author with id `{author_id}` | No author with the id of `{author_id}` exists on the server |
 
 ```json
 {
@@ -338,20 +381,19 @@ Get a list of authors who are AUTHOR_ID’s followers.
 ### GET `/authors/{author_id}/followers/{follower_author_id}`
 
 Check if `FOREIGN_AUTHOR_ID` is a follower of `AUTHOR_ID`. Return `200 Ok` and follower information `FOREIGN_AUTHOR_ID` is a follower of `AUTHOR_ID`, otherwise `404 Not Found`
+| Success | Not Found | 
+| --- | --- | 
+| 200 | 404 |
+| The author `{follower_author_id}` that is a follower of author `{author_id}` | No author with the id of `{author_id}` exists on the server, or the author `{follower_author_id}` does not follow author `{author_id}` |
 
 ```json
 {
-    "type": "followers",
-    "items": [
-        {
-            "id": 12,
-            "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/12/",
-            "type": "author",
-            "displayName": "Bill Gates",
-            "github": "https://github.com/billgates",
-            "profileImage": "https://pbs.twimg.com/profile_images/1414439092373254147/JdS8yLGI_400x400.jpg"
-        }
-    ]
+    "url": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/4",
+    "type": "author",
+    "displayName": "Bob Doyle",
+    "github": "https://github.com/armiantos",
+    "profileImage": "https://mystudybuddy.ai/assets/images/image05.png?v=97677daa",
+    "id": "https://socialdistribution-t13.herokuapp.com/api/v1/authors/4"
 }
 ```
 
@@ -359,9 +401,19 @@ Check if `FOREIGN_AUTHOR_ID` is a follower of `AUTHOR_ID`. Return `200 Ok` and f
 
 Add `FOREIGN_AUTHOR_ID` as a follower of `AUTHOR_ID` (must be authenticated)
 
+| Created | Updated | Not Found | 
+| --- | --- | --- | 
+| 200 | 204 | 404 |
+| The author `{follower_author_id}` is added as a follower of author `{author_id}` | The author `{follower_author_id}` is updated as a follower of author `{author_id}` | No author with the id of `{author_id}` exists on the server, or no author with the id of `{follower_author_id}` exists on the server, |
+
 ### DELETE `/authors/{author_id}/followers/{follower_author_id}`
 
 Remove `FOREIGN_AUTHOR_ID` as a follower of `AUTHOR_ID`
+
+| Deleted | Not Found | 
+| --- | --- | 
+| 204 | 404 |
+| The author `{follower_author_id}` is removed as a follower of author `{author_id}` | No author with the id of `{author_id}` exists on the server, or no author with the id of `{follower_author_id}` exists on the server, |
 
 ## Local accessible endpoints
 
